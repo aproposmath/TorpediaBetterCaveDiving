@@ -30,7 +30,7 @@
     <Reference Include="$(GameRefs)Brutal.*.dll" Private="false" />
     <Reference Include="TorpediaML.Loader" HintPath="$(TorpediaMLRefs)TorpediaML.Loader.dll" Private="false" />
     <Reference Include="0Harmony" HintPath="$(TorpediaMLRefs)0Harmony.dll" Private="false" />
-    <Compile Remove="tools/**" />
+    <Compile Remove="tools/**;tests/**" />
     <!-- As project items the stand-ins would win over GameRefs -->
     <None Remove="stubs/**" />
     <ModFile Include="mod.toml" />

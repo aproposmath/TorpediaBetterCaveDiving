@@ -1,0 +1,5 @@
+id = "better-cave-diving-probe"
+name = "Better Cave Diving probe"
+version = "0.0.1"
+description = "In-game test driver for Better Cave Diving."
+assets = []

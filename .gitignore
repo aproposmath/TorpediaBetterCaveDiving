@@ -14,3 +14,6 @@ out/
 
 # Logs
 *.log
+
+# In-game probe build
+tests/InGame/mod/Code/
