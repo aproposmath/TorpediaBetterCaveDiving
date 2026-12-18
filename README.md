@@ -15,3 +15,7 @@ Settings live in `~/Documents/My Games/Torpedia/BetterCaveDiving.toml` (`auto_ha
 Download `BetterCaveDiving-<version>.zip` from the Releases page and extract it into the game's mods folder,
 `Documents\My Games\Torpedia\Mods` (`~/Documents/My Games/Torpedia/Mods` on Linux), so that it holds
 `BetterCaveDiving\mod.toml`. Then enable it in the game's mod list and start the game through TorpediaML.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).
