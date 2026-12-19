@@ -7,6 +7,7 @@ Torpedia code mod, needs [TorpediaML](https://github.com/TorpediaML/TorpediaML).
 - Harvested items are never left at the node: what does not fit in the hand goes into the bag. Without room for the next yield the crew first takes the haul to the ship, then carries on.
 - Outside the ship, a crew member stowing an item also picks up the other piles ordered to be stowed within reach: the same kind into the hand, anything else into the bag.
 - Delivering a stow also unloads the harvested items from the bag, and idle crew aboard unload what is left. Items you put into the bag yourself stay there.
+- The mouse wheel over the minimap zooms in around the cursor. Middle-drag pans, now also up and down when zoomed.
 
 Settings live in `~/Documents/My Games/Torpedia/BetterCaveDiving.toml` (`auto_harvest`, `auto_harvest_corpses`, `auto_harvest_types`).
 
