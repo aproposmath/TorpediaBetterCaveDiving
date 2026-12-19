@@ -73,6 +73,15 @@ static class HarvestYieldPatch
     }
 }
 
+// Creature yields (fish fillets) come through here directly; the game only marks the hand
+[HarmonyPatch(typeof(Human), nameof(Human.ReceiveYield))]
+static class CreatureYieldMarkPatch
+{
+    static void Prefix(Item item, out KeyHash __state) => __state = item ? item.DefHash : default;
+
+    static void Postfix(Human __instance, KeyHash __state) => Bag.Mark(__instance, __state);
+}
+
 // Before each harvest: without room for the largest possible yield, take the haul to the ship first
 [HarmonyPatch(typeof(HarvestTask), nameof(HarvestTask.OnWork))]
 static class HarvestRoomPatch
@@ -219,6 +228,8 @@ static class UnloadBagPatch
         foreach (Item i in bag.StoredItems.ToArray())
         {
             if (!i.WorkHaul || i.Task != null || !storage.CanTakeItem(i))
+                continue;
+            if (i is Food && StowTask.FindStorageFor(i) is Refrigerator fridge && (object)fridge != storage)
                 continue;
             bag.DropFromStorage(i);
             if (!storage.SetInStorage(i) && !Human.Gone(i))
