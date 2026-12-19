@@ -1,6 +1,6 @@
 id = "better-cave-diving"
 name = "Better Cave Diving"
-version = "0.3.0"
+version = "0.3.1"
 author = "aproposmath"
 description = "Shift+right-click moves crew directly. Auto-harvest marks checked resource types and dead creatures once they are visible. Harvests and stows use the bag. Zoomable minimap. Needs TorpediaML."
 required_game_version = ">= 0.1.6061"
