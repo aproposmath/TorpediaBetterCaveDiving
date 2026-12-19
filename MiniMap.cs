@@ -4,7 +4,6 @@ using Brutal.ImGuiApi;
 using Brutal.Numerics;
 using HarmonyLib;
 using Torpedia;
-using Torpedia.Rendering;
 using Torpedia.Ui;
 
 namespace BetterCaveDiving;
