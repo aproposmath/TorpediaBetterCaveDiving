@@ -9,6 +9,7 @@
     <ModFolder>BetterCaveDiving</ModFolder>
     <!-- The version is the one in mod.toml -->
     <Version>$([System.Text.RegularExpressions.Regex]::Replace($([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)mod.toml')), '(?ms)\A.*?^version\s*=\s*"([^"]*)".*\z', '$1'))</Version>
+    <ModId>$([System.Text.RegularExpressions.Regex]::Replace($([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)mod.toml')), '(?ms)\A.*?^id\s*=\s*"([^"]*)".*\z', '$1'))</ModId>
     <PathMap>$(MSBuildProjectDirectory)=.</PathMap>
     <GenerateDependencyFile>false</GenerateDependencyFile>
     <!-- ModSupport.cs declares IgnoresAccessChecksTo -->
@@ -53,15 +54,15 @@
     <Message Importance="high" Text="$(MSBuildProjectName) -> $(TorpediaMods)/$(ModFolder)" />
   </Target>
 
-  <!-- dotnet build -c Release -p:Package=true writes out/<ModFolder>-<version>.zip -->
+  <!-- dotnet build -c Release -p:Package=true writes out/<mod id>-<version>.zip, the name TorpediaML updates from -->
   <Target Name="PackageMod" AfterTargets="StageMod" Condition="'$(Package)' == 'true'">
     <RemoveDir Directories="$(BaseIntermediateOutputPath)package" />
     <ItemGroup>
       <_Staged Include="$(ModStage)**" />
     </ItemGroup>
     <Copy SourceFiles="@(_Staged)" DestinationFiles="@(_Staged->'$(BaseIntermediateOutputPath)package/$(ModFolder)/%(RecursiveDir)%(Filename)%(Extension)')" />
-    <ZipDirectory SourceDirectory="$(BaseIntermediateOutputPath)package" DestinationFile="out/$(ModFolder)-$(Version).zip" Overwrite="true" />
-    <Message Importance="high" Text="$(MSBuildProjectName) -> out/$(ModFolder)-$(Version).zip" />
+    <ZipDirectory SourceDirectory="$(BaseIntermediateOutputPath)package" DestinationFile="out/$(ModId)-$(Version).zip" Overwrite="true" />
+    <Message Importance="high" Text="$(MSBuildProjectName) -> out/$(ModId)-$(Version).zip" />
   </Target>
 
 </Project>
